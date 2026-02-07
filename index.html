@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECDL Quiz Master - 261 Domande</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --black: #0a0a0a; --cyan: #00ffff; --peach: #ff9999; --cyan-glow: rgba(0, 255, 255, 0.3); --peach-glow: rgba(255, 153, 153, 0.3); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; background: var(--black); color: #fff; overflow-x: hidden; position: relative; }
+        .bg-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(var(--cyan) 1px, transparent 1px), linear-gradient(90deg, var(--cyan) 1px, transparent 1px); background-size: 50px 50px; opacity: 0.03; animation: gridMove 20s linear infinite; pointer-events: none; z-index: 0; }
+        @keyframes gridMove { 0% { transform: translate(0, 0); } 100% { transform: translate(50px, 50px); } }
+        .progress-bar { position: fixed; top: 0; left: 0; height: 4px; background: linear-gradient(90deg, var(--cyan), var(--peach)); width: 0%; z-index: 1000; transition: width 0.1s ease; box-shadow: 0 0 20px var(--cyan-glow); }
+        header { position: fixed; top: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 999; backdrop-filter: blur(10px); background: rgba(10, 10, 10, 0.8); border-bottom: 1px solid rgba(0, 255, 255, 0.1); }
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 900; cursor: pointer; background: linear-gradient(135deg, var(--cyan), var(--peach)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 3px; }
+        main { position: relative; z-index: 1; padding-top: 80px; }
+        section { min-height: 100vh; padding: 60px 40px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .hero { text-align: center; }
+        .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(40px, 8vw, 100px); font-weight: 900; margin-bottom: 20px; background: linear-gradient(135deg, var(--cyan), var(--peach)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: glitch 3s infinite; }
+        @keyframes glitch { 0%, 100% { text-shadow: 0 0 30px var(--cyan-glow); } 50% { text-shadow: 0 0 30px var(--peach-glow); } }
+        .cta-button { padding: 18px 50px; font-size: 18px; font-weight: 600; background: transparent; color: var(--cyan); border: 2px solid var(--cyan); cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 2px; font-family: 'Outfit', sans-serif; }
+        .cta-button:hover { color: var(--black); box-shadow: 0 0 30px var(--cyan-glow); background: var(--cyan); }
+        .quiz-container { max-width: 900px; width: 100%; background: rgba(255, 255, 255, 0.03); border: 2px solid var(--cyan); border-radius: 20px; padding: 50px; box-shadow: 0 0 50px var(--cyan-glow); backdrop-filter: blur(10px); }
+        .quiz-header { text-align: center; margin-bottom: 40px; }
+        .quiz-header h2 { font-family: 'Orbitron', sans-serif; font-size: 36px; color: var(--cyan); margin-bottom: 10px; }
+        .question { font-size: 24px; margin-bottom: 30px; font-weight: 600; color: #fff; }
+        .options { display: flex; flex-direction: column; gap: 15px; }
+        .option { padding: 20px; background: rgba(255, 255, 255, 0.05); border: 2px solid rgba(0, 255, 255, 0.3); border-radius: 10px; cursor: pointer; transition: all 0.3s ease; font-size: 18px; }
+        .option:hover { border-color: var(--cyan); background: rgba(0, 255, 255, 0.1); transform: translateX(10px); }
+        .option.selected { background: rgba(0, 255, 255, 0.2); border-color: var(--cyan); }
+        .option.correct { background: rgba(0, 255, 0, 0.2); border-color: #00ff00; }
+        .option.incorrect { background: rgba(255, 0, 0, 0.2); border-color: #ff0000; }
+        .quiz-buttons { display: flex; gap: 20px; justify-content: center; margin-top: 30px; }
+        .quiz-button { padding: 15px 40px; font-size: 16px; font-weight: 600; background: transparent; color: var(--peach); border: 2px solid var(--peach); cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; }
+        .quiz-button:hover { background: var(--peach); color: var(--black); box-shadow: 0 0 20px var(--peach-glow); }
+        .quiz-button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .score-display { text-align: center; padding: 40px; margin-top: 30px; }
+        .score-display h3 { font-family: 'Orbitron', sans-serif; font-size: 48px; margin-bottom: 20px; color: var(--cyan); }
+        footer { text-align: center; padding: 60px 40px; background: rgba(0, 255, 255, 0.05); border-top: 2px solid var(--cyan); margin-top: 50px; }
+        @media (max-width: 768px) { .hero h1 { font-size: 40px; } .quiz-container { padding: 20px; } }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <header>
+        <div class="logo" onclick="location.reload()">ECDL 261</div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <h1>ECDL MASTER</h1>
+            <p style="margin-bottom: 40px; font-size: 20px; color: #ccc;">261 Domande per la Patente Europea del Computer</p>
+            <button class="cta-button" onclick="document.getElementById('quiz').scrollIntoView({behavior: 'smooth'})">Inizia Test</button>
+        </section>
+
+        <section id="quiz">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h2>Quiz Completo</h2>
+                    <div class="quiz-progress">Domanda <span id="currentQuestion">1</span> di <span id="totalQuestions">261</span></div>
+                </div>
+                
+                <div class="question-container">
+                    <div class="question" id="question">Caricamento...</div>
+                    <div class="options" id="options"></div>
+                </div>
+
+                <div class="quiz-buttons">
+                    <button class="quiz-button" id="nextButton" onclick="nextQuestion()" disabled>Prossima</button>
+                    <button class="quiz-button" id="restartButton" onclick="restartQuiz()" style="display: none;">Ricomincia</button>
+                </div>
+                <div id="scoreContainer" style="display: none;"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 ECDL Quiz Master - 261 Questions Edition</p>
+    </footer>
+
+    <script>
+        // --- DATABASE 261 DOMANDE ---
+        const quizData = [
+            // --- COMPUTER ESSENTIALS (Hardware/OS/File) ---
+            { q: "Qual è la funzione della CPU?", o: ["Eseguire calcoli e istruzioni", "Memorizzare dati permanentemente", "Raffreddare il PC", "Connettere a internet"], c: 0 },
+            { q: "Quale dispositivo è di Input?", o: ["Stampante", "Monitor", "Scanner", "Casse"], c: 2 },
+            { q: "Cosa significa GUI?", o: ["General User Interface", "Graphical User Interface", "Global Unit Integration", "Graphical Unit Interface"], c: 1 },
+            { q: "Differenza tra RAM e HDD?", o: ["RAM è volatile, HDD permanente", "RAM è lenta", "HDD è volatile", "Nessuna"], c: 0 },
+            { q: "Unità di misura della velocità CPU?", o: ["Byte", "Hertz (Hz)", "Pixel", "Bit"], c: 1 },
+            { q: "Cosa indica l'estensione .exe?", o: ["File immagine", "File audio", "File eseguibile", "File testo"], c: 2 },
+            { q: "Quale è un OS Open Source?", o: ["Windows", "macOS", "Linux", "iOS"], c: 2 },
+            { q: "Quale porta trasmette Audio e Video?", o: ["VGA", "HDMI", "USB", "DVI"], c: 1 },
+            { q: "Cosa significa 'Formattare' un disco?", o: ["Pulirlo fisicamente", "Cancellare tutti i dati e prepararlo all'uso", "Ripararlo", "Copiare i file"], c: 1 },
+            { q: "1 GB equivale a circa:", o: ["100 MB", "1000 KB", "1000 MB", "10 TB"], c: 2 },
+            { q: "Quale tasto cattura la schermata?", o: ["Stamp / Print Screen", "F1", "Esc", "Tab"], c: 0 },
+            { q: "Cos'è l'EULA?", o: ["Un virus", "Contratto di licenza software", "Un componente hardware", "Un browser"], c: 1 },
+            { q: "Dove finiscono i file eliminati temporaneamente?", o: ["Cestino", "Desktop", "Cloud", "RAM"], c: 0 },
+            { q: "Ctrl+X serve a:", o: ["Copiare", "Incollare", "Tagliare", "Salvare"], c: 2 },
+            { q: "Cos'è una Periferica?", o: ["Il processore", "Un dispositivo collegato al PC", "Un software", "La memoria RAM"], c: 1 },
+            { q: "Quale di questi è un software applicativo?", o: ["Windows 10", "Word", "Linux", "BIOS"], c: 1 },
+            { q: "Cosa misura il DPI?", o: ["Velocità internet", "Risoluzione di stampa", "Volume audio", "Grandezza monitor"], c: 1 },
+            { q: "Quale cavo si usa per la rete LAN?", o: ["HDMI", "Ethernet (RJ45)", "VGA", "Jack Audio"], c: 1 },
+            { q: "Cos'è il BIOS?", o: ["Firmware di avvio", "Un browser", "Un antivirus", "Un tipo di mouse"], c: 0 },
+            { q: "Scorciatoia per 'Tutto schermo' nei browser?", o: ["F11", "F5", "Esc", "F12"], c: 0 },
+            { q: "Cosa fa lo Screen Saver?", o: ["Salva i file", "Proteggeva i vecchi monitor dal burn-in", "Pulisce lo schermo", "Spegne il PC"], c: 1 },
+            { q: "L'icona 'Rimozione sicura hardware' serve a:", o: ["Rimuovere virus", "Scollegare USB senza perdere dati", "Spegnere il PC", "Installare driver"], c: 1 },
+            { q: "Cosa significa Plug and Play?", o: ["Collega e Gioca", "Collega e Usa immediatamente", "Paga e Usa", "Nessuna delle precedenti"], c: 1 },
+            { q: "Quale memoria è di sola lettura?", o: ["RAM", "ROM", "HDD", "SSD"], c: 1 },
+            { q: "Quale dispositivo è sia Input che Output?", o: ["Touchscreen", "Mouse", "Tastiera", "Stampante"], c: 0 },
+            { q: "Cosa indica la barra delle applicazioni?", o: ["Programmi aperti e scorciatoie", "Solo l'ora", "Il meteo", "I file eliminati"], c: 0 },
+            { q: "Come si chiama la schermata principale di Windows?", o: ["Finestra", "Desktop", "Home", "Start"], c: 1 },
+            { q: "Quale tasto chiude la finestra attiva?", o: ["Alt+F4", "Ctrl+C", "F1", "Shift"], c: 0 },
+            { q: "Cosa significa 'Multitasking'?", o: ["Usare più tastiere", "Eseguire più programmi contemporaneamente", "Avere più monitor", "Stampare velocemente"], c: 1 },
+            { q: "Quale estensione è per file compressi?", o: [".txt", ".zip", ".bmp", ".exe"], c: 1 },
+            
+            // --- ONLINE ESSENTIALS ---
+            { q: "Cosa significa WWW?", o: ["World Wide Web", "World Web Wide", "Wide World Web", "Web Wide World"], c: 0 },
+            { q: "Protocollo per invio email?", o: ["POP3", "SMTP", "HTTP", "FTP"], c: 1 },
+            { q: "Protocollo per ricezione email?", o: ["SMTP", "IMAP/POP3", "HTML", "DNS"], c: 1 },
+            { q: "Cosa significa URL?", o: ["Uniform Resource Locator", "Universal Resource Link", "United Reference Link", "Uniform Reference Locator"], c: 0 },
+            { q: "Quale è un Browser?", o: ["Google", "Chrome", "Bing", "Yahoo"], c: 1 },
+            { q: "Quale è un Motore di Ricerca?", o: ["Firefox", "Edge", "Google", "Safari"], c: 2 },
+            { q: "Cosa indica il lucchetto nel browser?", o: ["Sito bloccato", "Connessione sicura (HTTPS)", "Sito a pagamento", "Wi-Fi spento"], c: 1 },
+            { q: "Campo email per destinatari nascosti?", o: ["A / To", "CC", "CCN / BCC", "Oggetto"], c: 2 },
+            { q: "Cosa è il VoIP?", o: ["Voice over Internet Protocol", "Video on Internet PC", "Voice on IPad", "Virtual Online Phone"], c: 0 },
+            { q: "Cosa è un 'Cookie' web?", o: ["Un virus", "Piccolo file che memorizza preferenze utente", "Un programma di grafica", "Una password"], c: 1 },
+            { q: "Cos'è la 'Cronologia'?", o: ["Elenco siti visitati", "Elenco file scaricati", "Elenco password", "Elenco errori"], c: 0 },
+            { q: "Cosa significa ISP?", o: ["Internet Service Provider", "Internal System Protocol", "International Service Program", "Internet Security Panel"], c: 0 },
+            { q: "Quale dominio indica un ente governativo?", o: [".com", ".org", ".gov", ".net"], c: 2 },
+            { q: "Cosa fare se ricevi una mail sospetta?", o: ["Aprirla", "Cliccare i link", "Eliminarla / Segnalarla", "Rispondere"], c: 2 },
+            { q: "Il tasto 'Aggiorna' (F5) serve a:", o: ["Chiudere la pagina", "Ricaricare la pagina", "Salvare la pagina", "Stampare"], c: 1 },
+            { q: "Cos'è un Hyperlink?", o: ["Un virus", "Un collegamento ipertestuale", "Un cavo", "Un modem"], c: 1 },
+            { q: "Quale simbolo si usa negli indirizzi email?", o: ["#", "@", "&", "$"], c: 1 },
+            { q: "Cosa significa 'Download'?", o: ["Scaricare dati dalla rete al PC", "Inviare dati dal PC alla rete", "Spegnere il modem", "Aprire una pagina"], c: 0 },
+            { q: "Cosa significa 'Upload'?", o: ["Scaricare dati", "Caricare dati verso la rete", "Cancellare dati", "Copiare dati"], c: 1 },
+            { q: "La 'Cache' del browser serve a:", o: ["Rallentare il PC", "Memorizzare dati per caricare siti più velocemente", "Cancellare la cronologia", "Bloccare i siti"], c: 1 },
+            { q: "Cos'è una Intranet?", o: ["Rete pubblica", "Rete privata interna a un'azienda", "Internet globale", "Rete sociale"], c: 1 },
+            { q: "Cos'è il Wi-Fi?", o: ["Rete cablata", "Tecnologia per reti locali senza fili", "Un tipo di computer", "Un programma"], c: 1 },
+            { q: "Velocità di trasmissione dati si misura in:", o: ["Byte", "bps (bit per second)", "Hertz", "Pixel"], c: 1 },
+            { q: "Cos'è un 'Bookmark' o 'Preferito'?", o: ["Un libro digitale", "Un collegamento salvato a una pagina web", "Un errore di pagina", "Un blocco popup"], c: 1 },
+            { q: "Cosa significa 'Reply All'?", o: ["Rispondi solo al mittente", "Rispondi a tutti i destinatari", "Inoltra", "Elimina"], c: 1 },
+            { q: "Un allegato email può contenere virus?", o: ["Mai", "Sì, spesso", "Solo se è un'immagine", "Solo se è un testo"], c: 1 },
+            { q: "Cosa indica l'errore 404?", o: ["Pagina non trovata", "Server non disponibile", "Accesso negato", "Connessione lenta"], c: 0 },
+            { q: "Per cercare una frase esatta su Google si usano:", o: ["Le parentesi ()", "Le virgolette \"\"", "Gli asterischi **", "I trattini --"], c: 1 },
+            { q: "Cos'è un Captcha?", o: ["Un virus", "Test per distinguere computer e umani", "Un programma di chat", "Un browser"], c: 1 },
+            { q: "Quale è un servizio di Cloud Storage?", o: ["Word", "Dropbox / Google Drive", "Paint", "Excel"], c: 1 },
+
+            // --- WORD PROCESSING ---
+            { q: "Estensione predefinita di Word?", o: [".txt", ".docx", ".xlsx", ".pptx"], c: 1 },
+            { q: "Scorciatoia per 'Salva'?", o: ["Ctrl+S", "Ctrl+P", "Ctrl+O", "Ctrl+N"], c: 0 },
+            { q: "Cosa fa il comando 'Giustifica'?", o: ["Allinea a sinistra", "Allinea a destra", "Allinea a entrambi i margini", "Centra il testo"], c: 2 },
+            { q: "Per fare un elenco puntato si usa:", o: ["Tab", "Invio", "Il pulsante Elenco Puntato", "Barra spaziatrice"], c: 2 },
+            { q: "Cosa sono intestazione e piè di pagina?", o: ["Aree ripetute in alto e in basso su ogni pagina", "Il titolo del file", "Le note a margine", "Gli errori"], c: 0 },
+            { q: "Quale visualizzazione mostra il documento come verrà stampato?", o: ["Bozza", "Layout di Stampa", "Layout Web", "Struttura"], c: 1 },
+            { q: "Per inserire un'immagine:", o: ["Menu Inserisci > Immagine", "Menu File > Stampa", "Menu Visualizza > Zoom", "Menu Home > Incolla"], c: 0 },
+            { q: "Cosa fa Ctrl+Z?", o: ["Ripete", "Annulla l'ultima azione", "Taglia", "Copia"], c: 1 },
+            { q: "Cosa è la 'Stampa Unione'?", o: ["Stampare due fogli insieme", "Creare documenti personalizzati per più destinatari", "Unire due stampanti", "Stampare a colori"], c: 1 },
+            { q: "Come si seleziona una parola?", o: ["Doppio click su di essa", "Triplo click", "Click destro", "Alt+Click"], c: 0 },
+            { q: "Come si seleziona un paragrafo?", o: ["Doppio click", "Triplo click", "Ctrl+Click", "Shift+Click"], c: 1 },
+            { q: "Per scrivere X al quadrato (X²) usi:", o: ["Pedice", "Apice", "Grassetto", "Corsivo"], c: 1 },
+            { q: "Per scrivere H₂O usi:", o: ["Pedice", "Apice", "Sottolineato", "Barrato"], c: 0 },
+            { q: "Orientamento pagina orizzontale si chiama:", o: ["Portrait", "Landscape", "Verticale", "A4"], c: 1 },
+            { q: "Cos'è un 'Font'?", o: ["Un'immagine", "Il tipo di carattere", "Il colore dello sfondo", "La grandezza del foglio"], c: 1 },
+            { q: "Il comando 'Trova e Sostituisci' serve a:", o: ["Cercare file nel PC", "Cercare e cambiare testo nel documento", "Trovare virus", "Sostituire la stampante"], c: 1 },
+            { q: "Quale tasto crea una nuova pagina (Interruzione)?", o: ["Invio", "Ctrl+Invio", "Shift+Invio", "Alt+Invio"], c: 1 },
+            { q: "Cosa indica la linea rossa ondulata sotto il testo?", o: ["Errore grammaticale", "Errore ortografico", "Testo importante", "Collegamento ipertestuale"], c: 1 },
+            { q: "E la linea blu/verde ondulata?", o: ["Errore ortografico", "Errore grammaticale/spaziatura", "Virus", "Niente"], c: 1 },
+            { q: "Per copiare la formattazione si usa:", o: ["Copia", "Incolla", "Copia Formato (Pennello)", "Taglia"], c: 2 },
+            { q: "I margini sono:", o: ["Lo spazio bianco ai bordi del foglio", "Le linee del testo", "I colori del foglio", "Le immagini"], c: 0 },
+            { q: "La filigrana è:", o: ["Un virus", "Testo/immagine in trasparenza sullo sfondo", "Un tipo di font", "Un errore di stampa"], c: 1 },
+            { q: "Per salvare con un altro nome si usa:", o: ["Salva", "Salva con nome", "Esporta", "Stampa"], c: 1 },
+            { q: "Quale formato è portabile e non modificabile facilmente?", o: [".docx", ".txt", ".pdf", ".rtf"], c: 2 },
+            { q: "Il 'Rientro' sposta:", o: ["Il margine del foglio", "L'inizio del paragrafo rispetto al margine", "Il colore del testo", "La pagina"], c: 1 },
+            { q: "Cosa sono le 'Tabulazioni'?", o: ["Errori", "Punti di arresto predefiniti del cursore", "Tabelle", "Elenchi"], c: 1 },
+            { q: "Per mettere un testo su più colonne (tipo giornale):", o: ["Menu Layout > Colonne", "Menu Inserisci > Tabella", "Menu Home > Grassetto", "Non si può"], c: 0 },
+            { q: "Scorciatoia per il Grassetto?", o: ["Ctrl+G (o B)", "Ctrl+I", "Ctrl+S", "Ctrl+U"], c: 0 },
+            { q: "Scorciatoia per il Corsivo?", o: ["Ctrl+G", "Ctrl+I", "Ctrl+S", "Ctrl+C"], c: 1 },
+            { q: "Scorciatoia per il Sottolineato?", o: ["Ctrl+S (o U)", "Ctrl+B", "Ctrl+I", "Ctrl+Z"], c: 0 },
+
+            // --- SPREADSHEETS (EXCEL) ---
+            { q: "Il file di Excel si chiama:", o: ["Documento", "Cartella di lavoro", "Presentazione", "Database"], c: 1 },
+            { q: "L'intersezione tra riga e colonna è:", o: ["Tabella", "Cella", "Range", "Foglio"], c: 1 },
+            { q: "Le formule iniziano sempre con:", o: ["#", "=", "?", "$"], c: 1 },
+            { q: "Per sommare l'intervallo A1:A10:", o: ["=SOMMA(A1:A10)", "=TOTALE(A1:A10)", "=AGGIUNGI(A1:A10)", "=CALCOLA(A1:A10)"], c: 0 },
+            { q: "Simbolo per il riferimento assoluto (blocco cella)?", o: ["&", "%", "$", "#"], c: 2 },
+            { q: "Errore '####' significa:", o: ["Formula errata", "Colonna troppo stretta", "Valore zero", "Nome errato"], c: 1 },
+            { q: "Funzione per calcolare la media:", o: ["MEDIO()", "MEDIA()", "CONTA()", "SOMMA()"], c: 1 },
+            { q: "Funzione per contare celle con numeri:", o: ["CONTA.VALORI", "CONTA.NUMERI", "SOMMA", "NUMERO"], c: 1 },
+            { q: "L'errore #DIV/0! indica:", o: ["Divisione per zero", "Nome sbagliato", "Valore mancante", "Riferimento circolare"], c: 0 },
+            { q: "Per selezionare celle non adiacenti si tiene premuto:", o: ["Shift", "Ctrl", "Alt", "Tab"], c: 1 },
+            { q: "Grafico per mostrare percentuali di un tutto?", o: ["Istogramma", "Torta", "Linee", "Dispersione"], c: 1 },
+            { q: "Grafico per mostrare andamento nel tempo?", o: ["Torta", "Linee", "Dispersione", "Anello"], c: 1 },
+            { q: "La maniglia di riempimento serve a:", o: ["Cancellare", "Copiare/estendere serie dati", "Spostare la cella", "Formattare"], c: 1 },
+            { q: "Se scrivi 'Lun' e trascini giù, Excel scrive:", o: ["Lun, Lun, Lun...", "Mar, Mer, Gio...", "Errore", "Niente"], c: 1 },
+            { q: "Quale funzione restituisce il valore più basso?", o: ["MAX()", "MIN()", "BASSO()", "PICCOLO()"], c: 1 },
+            { q: "Quale funzione restituisce il valore più alto?", o: ["MAX()", "MIN()", "ALTO()", "GRANDE()"], c: 0 },
+            { q: "Sintassi corretta della funzione SE:", o: ["=SE(condizione; vero; falso)", "=SE(vero; falso; condizione)", "=SE(falso; vero)", "=SE(condizione)"], c: 0 },
+            { q: "Come si uniscono più celle in una sola?", o: ["Unisci e centra", "Raggruppa", "Somma", "Collega"], c: 0 },
+            { q: "Per andare a capo nella stessa cella:", o: ["Invio", "Alt+Invio", "Ctrl+Invio", "Tab"], c: 1 },
+            { q: "Cosa fa il filtro dati?", o: ["Elimina i dati", "Nasconde le righe che non soddisfano i criteri", "Ordina i dati", "Cambia colore"], c: 1 },
+            { q: "Per bloccare la prima riga nello scorrimento:", o: ["Blocca riquadri", "Fissa tutto", "Blocca foglio", "Non si può"], c: 0 },
+            { q: "Il formato 'Valuta' aggiunge:", o: ["Il simbolo € e decimali", "Il grassetto", "Il colore rosso", "La data"], c: 0 },
+            { q: "Cosa è un Foglio di Lavoro?", o: ["Una pagina del file Excel", "Il file intero", "Una cella", "Un grafico"], c: 0 },
+            { q: "Operatore per la moltiplicazione?", o: ["x", "*", "X", "."], c: 1 },
+            { q: "Operatore per la divisione?", o: [":", "/", "\\", "div"], c: 1 },
+            { q: "Operatore per l'elevamento a potenza?", o: ["^", "**", "exp", "pow"], c: 0 },
+            { q: "Cosa succede se fai doppio click sul bordo tra due colonne?", o: ["Si cancella la colonna", "Si adatta la larghezza al contenuto", "Si nasconde", "Nulla"], c: 1 },
+            { q: "In =A1+$B$2, copiando la formula in basso:", o: ["A1 cambia, B2 cambia", "A1 cambia, B2 resta fisso", "A1 fisso, B2 cambia", "Niente cambia"], c: 1 },
+            { q: "Per ordinare i dati dalla A alla Z:", o: ["Ordinamento decrescente", "Ordinamento crescente", "Filtro", "Trova"], c: 1 },
+            { q: "Si possono inserire immagini in Excel?", o: ["No", "Sì", "Solo in bianco e nero", "Solo nel titolo"], c: 1 },
+
+            // --- IT SECURITY ---
+            { q: "Cos'è il Phishing?", o: ["Pesca online", "Truffa via email per rubare dati", "Un virus", "Un antivirus"], c: 1 },
+            { q: "Cos'è un Malware?", o: ["Hardware rotto", "Software malevolo", "Un programma utile", "Un sito web"], c: 1 },
+            { q: "Cos'è un Trojan?", o: ["Un cavallo", "Malware nascosto in programma apparentemente utile", "Un antivirus", "Un firewall"], c: 1 },
+            { q: "Cos'è il Ransomware?", o: ["Software che chiede un riscatto per sbloccare i dati", "Software gratuito", "Antivirus", "Gioco"], c: 0 },
+            { q: "Cos'è uno Spyware?", o: ["Software che spia l'utente", "Software per webcam", "Software di chat", "Gioco di spie"], c: 0 },
+            { q: "Password sicura contiene:", o: ["Solo numeri", "Nome e data nascita", "Lettere maiuscole, minuscole, numeri, simboli", "123456"], c: 2 },
+            { q: "Autenticazione a due fattori (2FA) è:", o: ["Meno sicura", "Richiede due password", "Richiede password + un codice (es. SMS/App)", "Inutile"], c: 2 },
+            { q: "Il Firewall serve a:", o: ["Spegnere incendi", "Filtrare traffico di rete", "Cancellare virus", "Velocizzare PC"], c: 1 },
+            { q: "Il Backup è:", o: ["Copia di sicurezza dei dati", "Cancellazione dati", "Ripristino impostazioni", "Avvio del PC"], c: 0 },
+            { q: "Dove conservare il backup?", o: ["Sullo stesso disco", "Su un dispositivo esterno o Cloud", "Sul desktop", "Nel cestino"], c: 1 },
+            { q: "Cosa fare se il browser dice 'Sito non sicuro'?", o: ["Inserire subito la carta di credito", "Non inserire dati sensibili", "Ignorare", "Spegnere il PC"], c: 1 },
+            { q: "GDPR riguarda:", o: ["Protezione dati personali", "Copyright musica", "Brevetti software", "Hardware"], c: 0 },
+            { q: "Il 'furto d'identità' è:", o: ["Rubare il PC", "Fingersi un'altra persona usando i suoi dati", "Perdere la carta d'identità", "Dimenticare la password"], c: 1 },
+            { q: "Ingegneria Sociale (Social Engineering) è:", o: ["Manipolazione psicologica per ottenere dati", "Programmazione avanzata", "Costruire ponti", "Gestire social network"], c: 0 },
+            { q: "Perché aggiornare il sistema operativo?", o: ["Per estetica", "Per correggere falle di sicurezza", "Per occupare spazio", "Per noia"], c: 1 },
+            { q: "Cos'è un Worm?", o: ["Un verme", "Malware che si replica e diffonde in rete", "Un file di testo", "Un cavo"], c: 1 },
+            { q: "WPA2 è un protocollo di sicurezza per:", o: ["Email", "Wi-Fi", "Bluetooth", "USB"], c: 1 },
+            { q: "Il tasto destro del mouse serve spesso a:", o: ["Aprire menu contestuale", "Selezionare", "Cancellare", "Nulla"], c: 0 },
+            { q: "Cosa è lo Shoulder Surfing?", o: ["Sport acquatico", "Spiare qualcuno mentre digita la password", "Navigare in piedi", "Hackerare da lontano"], c: 1 },
+            { q: "I dati biometrici sono:", o: ["Password scritte", "Impronta digitale, scansione iride, viso", "Codici PIN", "Date di nascita"], c: 1 },
+            { q: "La navigazione 'In incognito' serve a:", o: ["Non essere tracciati dall'ISP", "Non salvare cronologia locale", "Essere invisibili agli hacker", "Navigare gratis"], c: 1 },
+            { q: "Cos'è una Botnet?", o: ["Rete di robot", "Rete di computer infetti controllati da remoto", "Rete aziendale", "Rete veloce"], c: 1 },
+            { q: "Cosa significa 'Criptare' un file?", o: ["Cancellarlo", "Renderlo illeggibile senza una chiave di decifrazione", "Copiarlo", "Comprimerlo"], c: 1 },
+            { q: "È sicuro usare la stessa password ovunque?", o: ["Sì, comodo", "No, se scoperta compromette tutto", "Solo se complessa", "Dipende"], c: 1 },
+            { q: "L'antivirus va aggiornato:", o: ["Mai", "Una volta l'anno", "Regolarmente/Automaticamente", "Solo se c'è un virus"], c: 2 },
+            { q: "Bloccare lo schermo quando ci si allontana:", o: ["È inutile", "È una buona norma di sicurezza", "Consuma batteria", "Rompe il PC"], c: 1 },
+            { q: "Cos'è il Cyberbullismo?", o: ["Bullismo tramite strumenti digitali", "Un videogioco", "Un virus", "Un corso online"], c: 0 },
+            { q: "Cosa è un Keylogger?", o: ["Un portachiavi", "Software che registra i tasti premuti", "Un lucchetto", "Un tipo di accesso"], c: 1 },
+            { q: "Cosa fare con i vecchi dispositivi?", o: ["Buttarli nel cestino", "Formattarli/distruggere i dati prima di smaltirli", "Regalarli con i dati dentro", "Tenerli accesi"], c: 1 },
+            { q: "Cosa è l'OTP?", o: ["One Time Password", "Only The Password", "On Time Protocol", "One Touch Pass"], c: 0 },
+
+            // --- PRESENTATION (POWERPOINT) ---
+            { q: "Estensione file PowerPoint?", o: [".docx", ".xlsx", ".pptx", ".pdf"], c: 2 },
+            { q: "Una pagina di PowerPoint si chiama:", o: ["Pagina", "Foglio", "Diapositiva (Slide)", "Cartella"], c: 2 },
+            { q: "Per avviare la presentazione dall'inizio:", o: ["F1", "F5", "Esc", "Invio"], c: 1 },
+            { q: "Per uscire dalla presentazione:", o: ["Esc", "F5", "Ctrl+Q", "Invio"], c: 0 },
+            { q: "Visualizzazione 'Sequenza diapositive' serve a:", o: ["Vedere miniature e riordinare", "Scrivere testo", "Presentare", "Stampare"], c: 0 },
+            { q: "Cos'è il 'Layout' di una slide?", o: ["Il colore", "La disposizione dei segnaposto (testo/img)", "Lo sfondo", "L'animazione"], c: 1 },
+            { q: "Differenza Transizione vs Animazione?", o: ["Nessuna", "Transizione: tra slide; Animazione: su oggetti", "Transizione: su oggetti; Animazione: tra slide", "Transizione è sonora"], c: 1 },
+            { q: "Schema Diapositiva (Slide Master) serve a:", o: ["Creare l'ultima slide", "Definire formattazione comune per tutte le slide", "Stampare", "Nulla"], c: 1 },
+            { q: "Note del relatore:", o: ["Le vedono tutti", "Le vede solo chi presenta (se impostato)", "Sono stampate sempre", "Sono virus"], c: 1 },
+            { q: "Per duplicare una slide:", o: ["Ctrl+D", "Ctrl+N", "Ctrl+Z", "Ctrl+S"], c: 0 },
+            { q: "Modalità 'Visualizzazione Relatore' mostra:", o: ["Slide attuale, successiva e note", "Solo slide attuale", "Schermo nero", "Desktop"], c: 0 },
+            { q: "Si possono inserire video in PowerPoint?", o: ["No", "Sì", "Solo audio", "Solo GIF"], c: 1 },
+            { q: "Per nascondere una diapositiva senza cancellarla:", o: ["Elimina", "Nascondi diapositiva", "Riduci a icona", "Sposta"], c: 1 },
+            { q: "Cosa sono i 'Punti elenco'?", o: ["Numeri", "Simboli grafici per liste", "Errori", "Disegni"], c: 1 },
+            { q: "Per raggruppare oggetti:", o: ["Seleziona > Gruppo", "Seleziona > Unisci", "Seleziona > Somma", "Non si può"], c: 0 },
+            { q: "Per portare un oggetto in primo piano:", o: ["Porta avanti / In primo piano", "Metti sopra", "Alza", "Zoom"], c: 0 },
+            { q: "Il tasto 'B' durante la presentazione:", o: ["Annerisce lo schermo (Black)", "Bianca lo schermo", "Torna indietro", "Esce"], c: 0 },
+            { q: "Il tasto 'W' durante la presentazione:", o: ["Schermo bianco (White)", "Schermo nero", "Avanti", "Indietro"], c: 0 },
+            { q: "Formato per salvare la presentazione come video?", o: [".mp4", ".ppt", ".jpg", ".txt"], c: 0 },
+            { q: "Cosa è un Organigramma?", o: ["Grafico gerarchico aziendale", "Grafico a torta", "Disegno libero", "Mappa stradale"], c: 0 },
+            { q: "Per allineare oggetti automaticamente:", o: ["Strumenti Allinea", "Spostali a mano", "Usa il righello", "Cancella"], c: 0 },
+            { q: "Quale tasto avvia la presentazione dalla slide corrente?", o: ["F5", "Shift+F5", "Ctrl+F5", "Alt+F5"], c: 1 },
+            { q: "I temi di PowerPoint cambiano:", o: ["Solo il testo", "Colori, font ed effetti di tutta la presentazione", "Solo le immagini", "Niente"], c: 1 },
+            { q: "Per inserire un grafico Excel:", o: ["Inserisci > Grafico", "Copia e incolla immagine", "Disegnalo a mano", "Non si può"], c: 0 },
+            { q: "Cosa sono le SmartArt?", o: ["Grafici preimpostati per liste/processi", "Disegni intelligenti", "Foto", "Video"], c: 0 },
+            { q: "Si può salvare una slide come immagine?", o: ["Sì (JPG/PNG)", "No", "Solo come PDF", "Mai"], c: 0 },
+            { q: "La visualizzazione Normale contiene:", o: ["Slide grande e colonna miniature", "Solo testo", "Solo miniature", "Tutto schermo"], c: 0 },
+            { q: "Per stampare 6 slide per pagina:", o: ["Opzioni di stampa > Stampati (Handouts)", "Stampa 6 volte", "Riduci font", "Taglia il foglio"], c: 0 },
+            { q: "Cosa è l'intestazione in PPT?", o: ["Titolo della slide", "Testo ripetuto nel piè di pagina/alto (più comune in stampati)", "Nome file", "Autore"], c: 1 },
+            { q: "Per cambiare sfondo di una sola slide:", o: ["Formato sfondo > Applica a tutte", "Formato sfondo (senza applica a tutte)", "Cambia tema", "Non si può"], c: 1 },
+
+            // --- ONLINE COLLABORATION & GENERAL IT ---
+            { q: "Vantaggio del Cloud Computing?", o: ["Accesso dati ovunque", "Funziona senza internet", "Dati solo locali", "Più costoso"], c: 0 },
+            { q: "Esempio di software di riunione online?", o: ["Zoom / Teams", "Word", "Excel", "Paint"], c: 0 },
+            { q: "Strumento per pianificare attività (Calendario)?", o: ["Google Calendar / Outlook", "Notepad", "Calculator", "WinZip"], c: 0 },
+            { q: "Cos'è un LMS?", o: ["Learning Management System (es. Moodle)", "Local Mail System", "Large Memory Storage", "Low Memory Slot"], c: 0 },
+            { q: "Collaborazione 'Sincrona' significa:", o: ["In tempo reale", "In tempi diversi", "Da soli", "Offline"], c: 0 },
+            { q: "Collaborazione 'Asincrona' significa:", o: ["In tempo reale", "In tempi diversi (es. email)", "Insieme", "Videochiamata"], c: 1 },
+            { q: "Cos'è lo 'Sharing'?", o: ["Condivisione di risorse/file", "Cancellazione", "Copia locale", "Stampa"], c: 0 },
+            { q: "Chi è l'Amministratore di un gruppo?", o: ["Chi gestisce permessi e utenti", "L'ultimo arrivato", "Chi non fa nulla", "Il computer"], c: 0 },
+            { q: "Cos'è il Bluetooth?", o: ["Connessione senza fili a corto raggio", "Dente blu", "Cavo di rete", "Wi-Fi a lungo raggio"], c: 0 },
+            { q: "Sincronizzazione dati mobile:", o: ["Allinea dati tra dispositivo e cloud", "Cancella dati", "Blocca telefono", "Scarica batteria"], c: 0 },
+            { q: "Cosa è un Wiki?", o: ["Sito web modificabile collaborativamente", "Un motore di ricerca", "Un gioco", "Un antivirus"], c: 0 },
+            { q: "Diritto d'autore in inglese:", o: ["Copyright", "Copyleft", "Copywrite", "Copypaste"], c: 0 },
+            { q: "Creative Commons è:", o: ["Un tipo di licenza flessibile", "Un software", "Un hardware", "Un virus"], c: 0 },
+            { q: "Cos'è l'Ergonomia informatica?", o: ["Studio della postura e ambiente di lavoro sano", "Studio dei chip", "Risparmio energetico", "Velocità di scrittura"], c: 0 },
+            { q: "Distanza consigliata dal monitor?", o: ["50-70 cm", "10 cm", "2 metri", "A contatto"], c: 0 },
+            { q: "Pause consigliate al PC?", o: ["Ogni ora/due ore", "Mai", "Ogni 5 minuti", "Solo a pranzo"], c: 0 },
+            { q: "RAEE significa:", o: ["Rifiuti Apparecchiature Elettriche ed Elettroniche", "Rifiuti Aziendali", "Rete Alta Efficienza", "Non esiste"], c: 0 },
+            { q: "Accessibilità significa:", o: ["Rendere la tecnologia usabile da persone con disabilità", "Avere internet", "Avere password", "Costare poco"], c: 0 },
+            { q: "Screen Reader serve a:", o: ["Leggere lo schermo per non vedenti", "Leggere libri", "Scannerizzare", "Fotografare"], c: 0 },
+            { q: "Cos'è l'IoT?", o: ["Internet of Things", "Internet of Time", "Input of Tech", "Internal of Things"], c: 0 },
+            { q: "Cos'è l'Intelligenza Artificiale (AI)?", o: ["Sistemi che simulano capacità umane", "Un robot giocattolo", "Un film", "Internet veloce"], c: 0 },
+            { q: "Cos'è un Algoritmo?", o: ["Sequenza di istruzioni per risolvere un problema", "Un errore", "Un componente PC", "Un ritmo"], c: 0 },
+            { q: "La Blockchain è famosa per:", o: ["Criptovalute (Bitcoin)", "Email", "Stampanti", "Excel"], c: 0 },
+            { q: "Cos'è il 5G?", o: ["Quinta generazione rete mobile", "5 Gigabyte", "5 Giochi", "Un processore"], c: 0 },
+            { q: "Un Tablet è:", o: ["Computer portatile touch senza tastiera fisica fissa", "Un tavolo", "Un telefono fisso", "Un server"], c: 0 },
+            { q: "Cos'è una App?", o: ["Applicazione software (spesso mobile)", "Un hardware", "Un sito", "Un cavo"], c: 0 },
+            { q: "Modalità Aereo:", o: ["Disattiva tutte le connessioni wireless", "Fa volare il telefono", "Attiva il GPS", "Accende il Wi-Fi"], c: 0 },
+            { q: "Il GPS serve a:", o: ["Geolocalizzazione", "Navigare in internet", "Telefonare", "Scattare foto"], c: 0 },
+            { q: "Cos'è l'Hotspot?", o: ["Condividere la connessione internet del cellulare", "Un punto caldo", "Un virus", "Un tasto"], c: 0 },
+            { q: "Il Touchpad sostituisce:", o: ["Il Mouse", "La Tastiera", "Il Monitor", "La Stampante"], c: 0 },
+            { q: "SSD sta per:", o: ["Solid State Drive", "Super Speed Disk", "Solid System Data", "Simple State Drive"], c: 0 },
+            { q: "HDMI sta per:", o: ["High Definition Multimedia Interface", "High Data Media Input", "Hard Disk Media Interface", "Non so"], c: 0 },
+            { q: "USB sta per:", o: ["Universal Serial Bus", "United Serial Bus", "Universal System Bus", "Unique Serial Bus"], c: 0 },
+            { q: "PDF sta per:", o: ["Portable Document Format", "Public Data File", "Personal Document File", "Print Data Format"], c: 0 },
+            { q: "LAN sta per:", o: ["Local Area Network", "Large Area Network", "Local Access Node", "Long Area Network"], c: 0 },
+            { q: "WAN sta per:", o: ["Wide Area Network", "World Area Network", "Web Access Node", "Wireless Area Network"], c: 0 },
+            { q: "VPN sta per:", o: ["Virtual Private Network", "Very Private Network", "Virtual Public Network", "Virus Protection Net"], c: 0 },
+            { q: "ICT sta per:", o: ["Information and Communication Technology", "Internet Computer Tech", "International Comms Tech", "Non so"], c: 0 },
+            { q: "Un Terabyte sono:", o: ["1024 GB", "1000 MB", "100 GB", "1000000 KB"], c: 0 },
+            { q: "Un Bit può valere:", o: ["0 o 1", "0 o 10", "1 o 2", "A o B"], c: 0 },
+            { q: "Il codice binario usa:", o: ["Due cifre (0 e 1)", "Dieci cifre", "Lettere", "Simboli"], c: 0 },
+            { q: "Android è un sistema operativo di:", o: ["Google", "Apple", "Microsoft", "Samsung"], c: 0 },
+            { q: "iOS è un sistema operativo di:", o: ["Apple", "Google", "Nokia", "Microsoft"], c: 0 },
+            { q: "Windows è di:", o: ["Microsoft", "Apple", "Linux", "IBM"], c: 0 },
+            { q: "La scheda madre (Motherboard) è:", o: ["La scheda principale che connette tutto", "Lo schermo", "L'alimentatore", "Il mouse"], c: 0 },
+            { q: "La GPU serve per:", o: ["Elaborazione grafica", "Suono", "Rete", "Archiviazione"], c: 0 },
+            { q: "L'alimentatore (PSU) serve a:", o: ["Fornire energia elettrica al PC", "Raffreddare", "Calcolare", "Memorizzare"], c: 0 },
+            { q: "Il Case è:", o: ["Il contenitore del PC", "Il monitor", "La scatola del software", "Il mousepad"], c: 0 },
+            { q: "Un driver è:", o: ["Software che fa comunicare OS e Hardware", "Un pilota", "Un gioco", "Un virus"], c: 0 },
+            { q: "Il Task Manager (Gestione Attività) serve a:", o: ["Monitorare processi e chiudere programmi bloccati", "Navigare", "Scrivere", "Disegnare"], c: 0 },
+            { q: "De-frammentare il disco serve a:", o: ["Riordinare i dati per velocizzare (HDD)", "Rompere il disco", "Cancellare tutto", "Installare Windows"], c: 0 },
+            { q: "Cosa è l'Open Source?", o: ["Codice sorgente aperto e modificabile", "Codice chiuso", "Software a pagamento", "Software rotto"], c: 0 },
+            { q: "Freeware significa:", o: ["Software gratuito", "Software libero", "Software a pagamento", "Hardware gratis"], c: 0 },
+            { q: "Shareware significa:", o: ["Software in prova gratuita poi a pagamento", "Software gratis per sempre", "Software rubato", "Software condiviso"], c: 0 },
+            { q: "Copyright scade?", o: ["Sì, dopo molti anni dalla morte dell'autore", "Mai", "Dopo 1 anno", "Appena pubblicato"], c: 0 },
+            { q: "La PEC è:", o: ["Posta Elettronica Certificata (valore legale)", "Posta Elettronica Comune", "Posta Elettronica Celere", "Un uccello"], c: 0 },
+            { q: "Firma Digitale garantisce:", o: ["Autenticità, integrità e non ripudio", "Che il file è bello", "Che è stampato", "Che è un virus"], c: 0 },
+            { q: "Lo SPID è:", o: ["Sistema Pubblico di Identità Digitale", "Un virus", "Un gioco", "Un documento cartaceo"], c: 0 },
+            { q: "CSV sta per:", o: ["Comma Separated Values", "Computer System Video", "Common Standard Video", "Non so"], c: 0 },
+            { q: "RTF sta per:", o: ["Rich Text Format", "Real Time Format", "Read Text File", "Right Text Font"], c: 0 },
+            { q: "Il tasto Tab serve a:", o: ["Spostare il cursore / indentare", "Cancellare", "Andare a capo", "Chiudere"], c: 0 },
+            { q: "Il tasto Caps Lock serve a:", o: ["Bloccare le maiuscole", "Bloccare il PC", "Cancellare", "Fare numeri"], c: 0 },
+            { q: "Il tasto Num Lock serve a:", o: ["Attivare il tastierino numerico", "Bloccare i numeri", "Fare calcoli", "Spegnere"], c: 0 },
+            { q: "Il tasto Backspace cancella:", o: ["A sinistra del cursore", "A destra del cursore", "Tutto", "La riga"], c: 0 },
+            { q: "Il tasto Canc / Delete cancella:", o: ["A destra del cursore (o l'oggetto selezionato)", "A sinistra", "Tutto", "Indietro"], c: 0 },
+            { q: "Cosa è un QR Code?", o: ["Codice a barre bidimensionale scansionabile", "Un errore grafico", "Un disegno astratto", "Un virus"], c: 0 },
+            { q: "NFC serve per:", o: ["Pagamenti contactless e scambio dati vicino", "Wi-Fi lontano", "Vedere TV", "Scrivere"], c: 0 },
+            { q: "Streaming significa:", o: ["Fruire di contenuti A/V senza scaricarli completamente", "Scaricare file", "Navigare", "Nuotare"], c: 0 },
+            { q: "On-demand significa:", o: ["Su richiesta (quando vuoi tu)", "In diretta", "A caso", "Mai"], c: 0 },
+            { q: "Podcast è:", o: ["Episodi audio scaricabili/ascoltabili via internet", "Un video", "Un testo", "Una radio FM"], c: 0 },
+            { q: "RSS Feed serve a:", o: ["Ricevere aggiornamenti da siti web", "Nutrire il PC", "Inviare virus", "Stampare"], c: 0 },
+            { q: "Blog è:", o: ["Diario o giornale online", "Un blocco note", "Un virus", "Un cane"], c: 0 },
+            { q: "Vlog è:", o: ["Video Blog", "Virus Log", "Very Long", "Virtual Log"], c: 0 },
+            { q: "Influencer è:", o: ["Persona con seguito sui social che influenza opinioni", "Un virus", "Un software", "Un medico"], c: 0 },
+            { q: "Fake News sono:", o: ["Notizie false", "Notizie vere", "Notizie veloci", "Notizie vecchie"], c: 0 },
+            { q: "Hacker 'White Hat':", o: ["Hacker etico che testa la sicurezza", "Criminale", "Cuoco", "Mago"], c: 0 },
+            { q: "Hacker 'Black Hat':", o: ["Criminale informatico", "Hacker buono", "Poliziotto", "Mago"], c: 0 },
+            { q: "Deep Web è:", o: ["Parte del web non indicizzata dai motori di ricerca", "Il web normale", "Il web veloce", "Il web profondo 1 metro"], c: 0 },
+            { q: "Dark Web è:", o: ["Parte del web accessibile solo con software specifici (Tor), spesso illegale", "Il web spento", "Il web nero", "Il web notturno"], c: 0 },
+            { q: "VPN aziendale serve a:", o: ["Accedere alla rete aziendale da casa in sicurezza", "Guardare film", "Giocare", "Nulla"], c: 0 },
+            { q: "Smart Working è:", o: ["Lavoro agile (da remoto)", "Lavoro intelligente", "Lavoro duro", "Lavoro notturno"], c: 0 }
+        ];
+
+        // --- LOGICA DEL QUIZ ---
+        let currentQuestionIndex = 0;
+        let selectedAnswer = null;
+        let score = 0;
+        
+        // Mescola l'array (Fisher-Yates)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Inizializza
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswer = null;
+            document.getElementById('totalQuestions').textContent = quizData.length;
+            
+            shuffleArray(quizData); // Mescola le domande
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const qData = quizData[currentQuestionIndex];
+            document.getElementById('question').textContent = qData.q;
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            
+            // Mescola le opzioni mantenendo traccia della risposta corretta
+            // Creiamo un array di oggetti {testo, originaleIndex}
+            let optionsWithIndex = qData.o.map((opt, i) => ({ text: opt, originalIndex: i }));
+            
+            // Mescoliamo le opzioni visivamente
+            shuffleArray(optionsWithIndex);
+
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            optionsWithIndex.forEach((optObj, visualIndex) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = optObj.text;
+                // Quando clicco, passo l'indice originale per verificare se è corretto
+                optionDiv.onclick = () => selectOption(visualIndex, optObj.originalIndex);
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            selectedAnswer = null;
+            document.getElementById('nextButton').disabled = true;
+            
+            // Barra progresso
+            const progress = ((currentQuestionIndex) / quizData.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function selectOption(visualIndex, originalIndex) {
+            if (selectedAnswer !== null) return; // Impedisce cambio risposta
+
+            const options = document.querySelectorAll('.option');
+            const qData = quizData[currentQuestionIndex];
+            
+            // Logica correzione
+            if (originalIndex === qData.c) {
+                options[visualIndex].classList.add('correct');
+                score++;
+            } else {
+                options[visualIndex].classList.add('incorrect');
+                // Trova e illumina quella corretta
+                // Dobbiamo cercare quale opzione visiva corrisponde all'indice corretto originale
+                // Ma per semplicità nel codice sopra, non ho salvato l'associazione inversa facilmente accessibile
+                // Ricalcoliamo o illuminiamo tutte per trovare quella giusta (metodo pigro ma efficace)
+                // Oppure:
+                Array.from(options).forEach(opt => {
+                    if (qData.o[qData.c] === opt.textContent) {
+                        opt.classList.add('correct');
+                    }
+                });
+            }
+            
+            options[visualIndex].classList.add('selected'); // Per stile CSS se serve
+            selectedAnswer = visualIndex;
+            document.getElementById('nextButton').disabled = false;
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const percentage = Math.round((score / quizData.length) * 100);
+            
+            document.querySelector('.question-container').style.display = 'none';
+            document.getElementById('nextButton').style.display = 'none';
+            document.getElementById('restartButton').style.display = 'inline-block';
+            
+            const scoreContainer = document.getElementById('scoreContainer');
+            scoreContainer.style.display = 'block';
+            scoreContainer.innerHTML = `
+                <div class="score-display">
+                    <h3>${percentage}%</h3>
+                    <p style="font-size: 24px; margin-bottom: 10px;">Risposte corrette: ${score} su ${quizData.length}</p>
+                    <p style="font-size: 18px; color: var(--cyan);">
+                        ${percentage >= 75 ? '🎉 SUPERATO! Sei un esperto ECDL!' : 
+                          percentage >= 60 ? '👍 Sufficiente, ma ripassa un po\'.' : 
+                          '📚 Non superato. Continua a studiare!'}
+                    </p>
+                </div>
+            `;
+            document.getElementById('progressBar').style.width = '100%';
+        }
+
+        function restartQuiz() {
+            document.querySelector('.question-container').style.display = 'block';
+            document.getElementById('nextButton').style.display = 'inline-block';
+            document.getElementById('restartButton').style.display = 'none';
+            document.getElementById('scoreContainer').style.display = 'none';
+            initQuiz();
+        }
+
+        // Avvio
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
